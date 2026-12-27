@@ -320,6 +320,20 @@ export const UI_CONFIG = {
 // ┃  🔟 ADMIN ПАНЕЛЫН ТОХИРГОО                                     ┃
 // ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 
+// Киноны ангиллууд. Энд нэмж, хасаж болно.
+// "Бусад" нь шинэ киноны анхны утга тул үлдээгээрэй.
+export const MOVIE_CATEGORIES = [
+  "Адал явдалт",
+  "Инээдмийн",
+  "Драм",
+  "Хүүхэлдэйн",
+  "Аймшгийн",
+  "Уран зөгнөлт",
+  "Хайр дурлал",
+  "Баримтат",
+  "Бусад"
+];
+
 export const ADMIN_CONFIG = {
   // Панелын гарчиг
   panelTitle: "Админ панел",
@@ -457,6 +471,7 @@ const SiteControl = {
   member: MEMBER_CONFIG,
   auth: AUTH_CONFIG,
   ui: UI_CONFIG,
+  categories: MOVIE_CATEGORIES,
   admin: ADMIN_CONFIG,
   seo: SEO_CONFIG,
   errors: ERROR_MESSAGES,

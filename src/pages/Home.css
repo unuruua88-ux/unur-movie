@@ -104,6 +104,91 @@
   font-weight: 600;
 }
 
+/* Хайлт ба ангилал */
+.movie-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  padding: 104px 4% 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 1 320px;
+  min-width: 0;
+  padding: 0 14px;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #999;
+}
+
+.search-box:focus-within {
+  border-color: #38bdf8;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  color-scheme: dark;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.search-box input::placeholder {
+  color: #999;
+}
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-chip {
+  padding: 9px 16px;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #e5e5e5;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.category-chip:hover,
+.category-chip:focus-visible {
+  border-color: #38bdf8;
+}
+
+.category-chip.active {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #fff;
+}
+
+.empty-state .category-chip {
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .movie-filters {
+    padding-top: 130px;
+  }
+
+  .search-box {
+    flex-basis: 100%;
+  }
+}
+
 /* Movies Container */
 .movies-container {
   padding: 40px 4%;

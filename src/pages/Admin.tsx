@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Icon } from '@iconify/react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../hooks/useAuth';
+import SiteControl from '../config/SiteControl';
 import Navbar from '../components/Navbar';
 import './Admin.css';
 
@@ -19,6 +20,7 @@ interface Movie {
   description: string;
   thumbnail_url: string;
   is_locked: boolean;
+  category: string;
   created_at: string;
 }
 
@@ -37,6 +39,7 @@ export default function Admin() {
   const [thumbnailUrl, setThumbnailUrl] = useState('');
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [category, setCategory] = useState('Бусад');
   const [isLocked, setIsLocked] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -52,7 +55,7 @@ export default function Admin() {
   const fetchData = async () => {
     try {
       const [moviesData, usersData] = await Promise.all([
-        supabase.from('movies').select('id, title, description, thumbnail_url, is_locked, created_at').order('created_at', { ascending: false }),
+        supabase.from('movies').select('id, title, description, thumbnail_url, is_locked, category, created_at').order('created_at', { ascending: false }),
         supabase.from('users').select('*').order('created_at', { ascending: false }),
       ]);
 
@@ -122,6 +125,7 @@ export default function Admin() {
         video_url: videoUrl,
         thumbnail_url: finalThumbnailUrl,
         is_locked: isLocked,
+        category,
       });
 
       if (error) throw error;
@@ -132,6 +136,7 @@ export default function Admin() {
       setVideoUrl('');
       setThumbnailUrl('');
       setThumbnailFile(null);
+      setCategory('Бусад');
       setIsLocked(false);
       fetchData();
     } catch (error) {
@@ -182,6 +187,20 @@ export default function Admin() {
       console.error('Error toggling lock:', error);
       alert('Төлөв өөрчлөхөд алдаа гарлаа');
     }
+  };
+
+  const handleUpdateCategory = async (id: string, newCategory: string) => {
+    const { error } = await supabase
+      .from('movies')
+      .update({ category: newCategory })
+      .eq('id', id);
+
+    if (error) {
+      console.error('Error updating category:', error);
+      alert('Ангилал өөрчлөхөд алдаа гарлаа');
+      return;
+    }
+    setMovies((prev) => prev.map((m) => (m.id === id ? { ...m, category: newCategory } : m)));
   };
 
   const handleUpdateUserRole = async (userId: string, newRole: 'admin' | 'member' | 'user') => {
@@ -260,6 +279,19 @@ export default function Admin() {
                     placeholder="Киноны товч тайлбар"
                     rows={3}
                   />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="movie-category">Ангилал</label>
+                  <select
+                    id="movie-category"
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    className="role-select"
+                  >
+                    {SiteControl.categories.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
                 </div>
                 <div className="form-group">
                   <label>Видео URL</label>
@@ -429,6 +461,7 @@ export default function Admin() {
                     <thead>
                       <tr>
                         <th>Нэр</th>
+                        <th>Ангилал</th>
                         <th>Төлөв</th>
                         <th>Огноо</th>
                         <th>Үйлдэл</th>
@@ -449,6 +482,18 @@ export default function Admin() {
                               />
                               <span>{movie.title}</span>
                             </div>
+                          </td>
+                          <td>
+                            <select
+                              value={movie.category}
+                              onChange={(e) => handleUpdateCategory(movie.id, e.target.value)}
+                              className="role-select"
+                              aria-label={`${movie.title} киноны ангилал`}
+                            >
+                              {[...new Set([...SiteControl.categories, movie.category])].map((c) => (
+                                <option key={c} value={c}>{c}</option>
+                              ))}
+                            </select>
                           </td>
                           <td>
                             <span className={`badge ${movie.is_locked ? 'locked' : 'free'}`}>

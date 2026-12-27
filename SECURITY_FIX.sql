@@ -73,8 +73,10 @@ CREATE POLICY "users_update_admin" ON public.users
 -- 7. Киноны линк (video_url) хамгаалах
 -- video_url-ийг хүснэгтээс шууд унших боломжгүй, бусад баганыг болно.
 -- ⚠️ movies-д шинэ багана нэмбэл доорх SELECT жагсаалтад бас нэмнэ.
+ALTER TABLE public.movies
+  ADD COLUMN IF NOT EXISTS category TEXT NOT NULL DEFAULT 'Бусад';
 REVOKE ALL ON public.movies FROM PUBLIC, anon, authenticated;
-GRANT SELECT (id, title, description, thumbnail_url, is_locked, created_at)
+GRANT SELECT (id, title, description, thumbnail_url, is_locked, created_at, category)
   ON public.movies TO anon, authenticated;
 GRANT INSERT, UPDATE, DELETE ON public.movies TO authenticated;
 
