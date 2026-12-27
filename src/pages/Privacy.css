@@ -1,0 +1,45 @@
+.privacy-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: #0f0f0f;
+  padding: 40px max(20px, calc((100% - 720px) / 2)) 60px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+  text-align: left;
+}
+
+.privacy-page h1 {
+  margin: 20px 0 4px;
+  color: #fff;
+  font-size: 2rem;
+}
+
+.privacy-page h2 {
+  margin: 32px 0 8px;
+  color: #38bdf8;
+  font-size: 1.25rem;
+}
+
+.privacy-page ul {
+  padding-left: 22px;
+}
+
+.privacy-page a,
+.privacy-link a {
+  color: #7dd3fc;
+}
+
+.privacy-date {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.9rem;
+}
+
+.privacy-link {
+  padding: 24px 20px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.privacy-page p {
+  margin: 12px 0;
+}

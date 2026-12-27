@@ -9,6 +9,7 @@ import Admin from './pages/Admin';
 import BecomeMember from './pages/BecomeMember';
 import RequestMembership from './pages/RequestMembership';
 import Help from './pages/Help';
+import Privacy from './pages/Privacy';
 import SiteControl from './config/SiteControl';
 import './App.css';
 
@@ -45,6 +46,8 @@ function App() {
           <Route path="/" element={<Home />} />
           {/* Member болох хуудас */}
           <Route path="/become-member" element={<BecomeMember />} />
+          {/* Нууцлалын бодлого: Google нэвтрэлтэд шаардлагатай */}
+          <Route path="/privacy" element={<Privacy />} />
           {/* Кино үзэхэд л нэвтрэх шаардлагатай */}
           <Route
             path="/movie/:id"

@@ -163,6 +163,9 @@ export default function Home() {
           </>
         )}
       </div>
+      <footer className="privacy-link">
+        <Link to="/privacy">Нууцлалын бодлого</Link>
+      </footer>
     </div>
   );
 }
