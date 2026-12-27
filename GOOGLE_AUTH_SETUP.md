@@ -10,7 +10,7 @@
 6. **Name**: Кино Сайт (эсвэл хүссэн нэр)
 7. **Authorized redirect URIs** нэмэх:
    ```
-   https://idjsawxmrfqymhedgkab.supabase.co/auth/v1/callback
+   https://your-project-id.supabase.co/auth/v1/callback
    ```
 8. **Create** дарах
 9. **Client ID** болон **Client Secret** хадгалах

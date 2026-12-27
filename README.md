@@ -88,7 +88,7 @@ _React 18 • TypeScript • Supabase • Material-UI_---
 
 Энэ заавар дотор:
 
-- ✅ Системийн шаардлагаVITE_SUPABASE_URL=https://idjsawxmrfqymhedgkab.supabase.co
+- ✅ Системийн шаардлагаVITE_SUPABASE_URL=https://your-project-id.supabase.co
 
 - ✅ GitHub clone заавар
 
@@ -194,7 +194,7 @@ npm run dev
 
   - ⭐ **Member** - Premium content
 
-  - 👑 **Admin** - Full control- ✅ Кино нэмэх, засах, устгахWHERE email = 'admin@test.com';3. `.env` файлд Supabase credentials оруулах: // Other configs...
+  - 👑 **Admin** - Full control- ✅ Кино нэмэх, засах, устгахWHERE email = 'your-email@example.com';3. `.env` файлд Supabase credentials оруулах: // Other configs...
 
 - ✅ Secure RLS policies
 
@@ -625,13 +625,13 @@ npm run dev # Dev server эхлүүлэх### 5. Апп ажиллуулах // E
 
 </details>
 
----📧 Email: admin@test.com
+---📧 Email: your-email@example.com
 
 <details>
 
 <summary>🟣 <strong>Render</strong></summary>
 
-- Build Command: `npm install && npm run build`## 🌐 DEPLOYMENT🔐 Password: 123456npm run dev reactDom.configs.recommended,
+- Build Command: `npm install && npm run build`## 🌐 DEPLOYMENT🔐 Password: ӨӨРИЙН_НУУЦ_ҮГnpm run dev reactDom.configs.recommended,
 
 - Publish Directory: `dist`
 
@@ -683,7 +683,7 @@ node --version- ✅ Netlify📧 Email: user@test.comАпп `http://localhost:517
 
 npm cache clean --force
 
-- ✅ Railway🔐 Password: 123456
+- ✅ Railway🔐 Password: ӨӨРИЙН_НУУЦ_ҮГ
 
 # Дахин оролдох
 
@@ -1021,7 +1021,7 @@ _Made with ❤️ in Mongolia • 2025_
 
 2. \`localStorage.clear();\` ажиллуулах
 
-3. SQL: \`SELECT \* FROM users WHERE email='admin@test.com';\`---
+3. SQL: \`SELECT \* FROM users WHERE email='your-email@example.com';\`---
 
 ### ❌ Зураг upload алдааХөгжүүлсэн: Movie App Team 🎬
 

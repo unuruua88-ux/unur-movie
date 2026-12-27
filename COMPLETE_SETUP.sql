@@ -202,19 +202,19 @@ SELECT * FROM storage.buckets WHERE id = 'movie-thumbnails';
 -- ═══════════════════════════════════════════════════════════════════
 --
 -- 1. ✅ Энэ SQL-г Supabase SQL Editor дээр RUN хий
--- 2. 🔐 Website дээр Signup хий: admin@test.com / 123456
+-- 2. 🔐 Website дээр Signup хий: your-email@example.com / ӨӨРИЙН_НУУЦ_ҮГ
 -- 3. 📊 Supabase SQL Editor дээр дараах SQL-г ажиллуул:
 --
 --    UPDATE public.users
 --    SET role = 'admin'
---    WHERE email = 'admin@test.com';
+--    WHERE email = 'your-email@example.com';
 --
 -- 4. 🧹 Browser Console (F12) дээр:
 --    localStorage.clear();
 --    sessionStorage.clear();
 --    location.reload();
 --
--- 5. 🔐 Дахин Login: admin@test.com / 123456
+-- 5. 🔐 Дахин Login: your-email@example.com / ӨӨРИЙН_НУУЦ_ҮГ
 -- 6. 👑 "Админ" цэс болон "📁 Зураг Upload" товч гарна!
 --
 -- ═══════════════════════════════════════════════════════════════════

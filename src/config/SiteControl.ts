@@ -30,13 +30,6 @@ export const SITE_CONFIG = {
   
   // Footer текст
   footerText: "© 2026 Unur Movie. Бүх эрх хуулиар хамгаалагдсан.",
-  
-  // Admin анхдагч credentials (эхний удаа signup хийх)
-  defaultAdmin: {
-    email: "admin@test.com",
-    password: "123456",
-    note: "Эхний admin хэрэглэгч үүсгэхдээ signup хийгээд SQL дээр role='admin' болго"
-  }
 };
 
 // ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓

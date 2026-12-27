@@ -83,8 +83,8 @@ VITE_SUPABASE_ANON_KEY=your_supabase_anon_key_here
 **Жишээ:**
 
 ```env
-VITE_SUPABASE_URL=https://idjsawxmrfqymhedgkab.supabase.co
-VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+VITE_SUPABASE_URL=https://your-project-id.supabase.co
+VITE_SUPABASE_ANON_KEY=your_anon_key
 ```
 
 ⚠️ **АНХААРУУЛГА:** Эдгээр key-г олон нийтэд БИТГИЙ түгээ!
@@ -168,7 +168,7 @@ Gmail-р нэвтрэх боломжийг идэвхжүүлэх.
      ```
      Жишээ:
      ```
-     https://idjsawxmrfqymhedgkab.supabase.co/auth/v1/callback
+     https://your-project-id.supabase.co/auth/v1/callback
      ```
    - **Create** дарах
    - **Client ID** болон **Client Secret** хуулж хадгалах
@@ -283,8 +283,8 @@ https://mega.nz/file/ABC123XY#DEF456ZW
 1. Website дээр `/signup` руу орох
 2. Дараах мэдээлэл оруулж бүртгүүлэх:
    ```
-   Email: admin@test.com
-   Password: 123456
+   Email: your-email@example.com
+   Password: ӨӨРИЙН_НУУЦ_ҮГ
    ```
 
 ### Алхам 2: Database дээр админ эрх өгөх
@@ -295,7 +295,7 @@ https://mega.nz/file/ABC123XY#DEF456ZW
 ```sql
 UPDATE public.users
 SET role = 'admin'
-WHERE email = 'admin@test.com';
+WHERE email = 'your-email@example.com';
 ```
 
 3. **RUN** дарах
@@ -314,7 +314,7 @@ location.reload();
 ### Алхам 4: Дахин нэвтрэх
 
 1. `/login` руу орох
-2. `admin@test.com` / `123456` оруулж нэвтрэх
+2. `your-email@example.com` / `ӨӨРИЙН_НУУЦ_ҮГ` оруулж нэвтрэх
 3. **"Админ"** цэс гарч ирнэ!
 
 ---
