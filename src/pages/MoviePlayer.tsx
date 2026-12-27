@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
-import { useAuth } from '../hooks/useAuth';
 import Navbar from '../components/Navbar';
 import './MoviePlayer.css';
 
@@ -18,7 +17,6 @@ export default function MoviePlayer() {
   const { id } = useParams<{ id: string }>();
   const [movie, setMovie] = useState<Movie | null>(null);
   const [loading, setLoading] = useState(true);
-  const { userRole } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -26,23 +24,26 @@ export default function MoviePlayer() {
       try {
         const { data, error } = await supabase
           .from('movies')
-          .select('*')
+          .select('id, title, description, thumbnail_url, is_locked')
           .eq('id', movieId)
           .single();
 
         if (error) throw error;
         
-        console.log('🎬 Movie data:', data);
-        console.log('🎥 Video URL:', data.video_url);
-        
-        // Check if user can view this movie
-        if (data.is_locked && userRole !== 'admin' && userRole !== 'member') {
+        // Эрхийг database шалгаж, эрхтэй хүнд л линк буцаана (эрхгүй бол null)
+        const { data: videoUrl, error: urlError } = await supabase.rpc('get_movie_video_url', {
+          movie_id: movieId,
+        });
+
+        if (urlError) throw urlError;
+
+        if (!videoUrl) {
           alert('Та энэ киног үзэх эрхгүй байна. Member эрх шаардлагатай.');
           navigate('/');
           return;
         }
 
-        setMovie(data);
+        setMovie({ ...data, video_url: videoUrl });
       } catch (error) {
         console.error('Error fetching movie:', error);
         navigate('/');
@@ -54,7 +55,7 @@ export default function MoviePlayer() {
     if (id) {
       fetchMovie(id);
     }
-  }, [id, userRole, navigate]);
+  }, [id, navigate]);
 
   if (loading) {
     return (

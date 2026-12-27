@@ -29,7 +29,7 @@
 .navbar-logo {
   font-size: 1.8rem;
   font-weight: 700;
-  color: #e50914;
+  color: #38bdf8;
   text-decoration: none;
   transition: all 0.3s ease;
   letter-spacing: -0.5px;
@@ -39,7 +39,7 @@
 }
 
 .navbar-logo:hover {
-  color: #ff1f1f;
+  color: #7dd3fc;
   transform: translateY(-1px);
 }
 
@@ -68,12 +68,12 @@
 }
 
 .navbar-link.admin-link {
-  color: #e50914;
+  color: #38bdf8;
 }
 
 .navbar-link.admin-link:hover {
-  background: rgba(229, 9, 20, 0.1);
-  color: #ff1f1f;
+  background: rgba(14, 165, 233, 0.1);
+  color: #7dd3fc;
 }
 
 .navbar-user {
@@ -96,14 +96,14 @@
 }
 
 .user-role.role-admin {
-  background: rgba(229, 9, 20, 0.1);
-  border-color: #e50914;
-  color: #ff4444;
+  background: rgba(14, 165, 233, 0.1);
+  border-color: #0284c7;
+  color: #7dd3fc;
 }
 
 .user-role.role-admin:hover {
-  background: rgba(229, 9, 20, 0.2);
-  border-color: #ff1f1f;
+  background: rgba(14, 165, 233, 0.2);
+  border-color: #0ea5e9;
 }
 
 .user-role.role-member {
@@ -132,7 +132,7 @@
 
 .btn-signout {
   padding: 10px 20px;
-  background: #e50914;
+  background: #0284c7;
   color: white;
   border: none;
   display: flex;
@@ -146,9 +146,9 @@
 }
 
 .btn-signout:hover {
-  background: #ff1f1f;
+  background: #0ea5e9;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
 }
 
 .btn-signout:active {
@@ -177,14 +177,14 @@
 }
 
 .btn-auth {
-  background: #e50914;
+  background: #0284c7;
   color: white;
 }
 
 .btn-auth:hover {
-  background: #ff1f1f;
+  background: #0ea5e9;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
 }
 
 .btn-login {
@@ -200,14 +200,14 @@
 }
 
 .btn-signup {
-  background: #e50914;
+  background: #0284c7;
   color: white;
 }
 
 .btn-signup:hover {
-  background: #ff1f1f;
+  background: #0ea5e9;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
 }
 
 @media (max-width: 768px) {

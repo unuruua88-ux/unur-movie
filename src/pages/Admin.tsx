@@ -17,7 +17,6 @@ interface Movie {
   id: string;
   title: string;
   description: string;
-  video_url: string;
   thumbnail_url: string;
   is_locked: boolean;
   created_at: string;
@@ -53,7 +52,7 @@ export default function Admin() {
   const fetchData = async () => {
     try {
       const [moviesData, usersData] = await Promise.all([
-        supabase.from('movies').select('*').order('created_at', { ascending: false }),
+        supabase.from('movies').select('id, title, description, thumbnail_url, is_locked, created_at').order('created_at', { ascending: false }),
         supabase.from('users').select('*').order('created_at', { ascending: false }),
       ]);
 
@@ -153,7 +152,7 @@ export default function Admin() {
         .from('movies')
         .delete()
         .eq('id', id)
-        .select();
+        .select('id');
 
       if (error) {
         console.error('Supabase error:', error);

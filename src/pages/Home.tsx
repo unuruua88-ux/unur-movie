@@ -10,7 +10,6 @@ interface Movie {
   id: string;
   title: string;
   description: string;
-  video_url: string;
   thumbnail_url: string;
   is_locked: boolean;
   created_at: string;
@@ -30,7 +29,7 @@ export default function Home() {
     try {
       const { data, error } = await supabase
         .from('movies')
-        .select('*')
+        .select('id, title, description, thumbnail_url, is_locked, created_at')
         .order('created_at', { ascending: false });
 
       if (error) throw error;
@@ -106,7 +105,7 @@ export default function Home() {
       <div className="movies-container">
         {movies.length === 0 ? (
           <div className="empty-state">
-            <h2>🎬 Кино байхгүй байна</h2>
+            <h2>🍿 Кино байхгүй байна</h2>
             <p>Удахгүй шинэ контент нэмэгдэнэ</p>
           </div>
         ) : (

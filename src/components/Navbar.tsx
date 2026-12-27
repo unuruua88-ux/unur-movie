@@ -34,7 +34,7 @@ export default function Navbar() {
       <div className="navbar-container">
         {/* Лого */}
         <Link to="/" className="navbar-logo">
-          <Icon icon="mdi:movie-open" width="32" height="32" />
+          <span aria-hidden="true">{SiteControl.site.siteLogo}</span>
           {SiteControl.site.siteName}
         </Link>
         

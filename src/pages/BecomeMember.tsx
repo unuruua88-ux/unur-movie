@@ -72,23 +72,25 @@ export default function BecomeMember() {
           </div>
 
           {/* Action Button */}
-          <button 
-            onClick={handleRequestMembership}
-            disabled={loading}
-            className="member-button"
-          >
-            {loading ? (
-              <>
-                <Icon icon="mdi:loading" className="spin-icon" />
-                Хүсэлт илгээж байна...
-              </>
-            ) : (
-              <>
-                <Icon icon="mdi:facebook" />
-                {SiteControl.member.buttonText}
-              </>
-            )}
-          </button>
+          {SiteControl.social.facebook && (
+            <button 
+              onClick={handleRequestMembership}
+              disabled={loading}
+              className="member-button"
+            >
+              {loading ? (
+                <>
+                  <Icon icon="mdi:loading" className="spin-icon" />
+                  Хүсэлт илгээж байна...
+                </>
+              ) : (
+                <>
+                  <Icon icon="mdi:facebook" />
+                  {SiteControl.member.buttonText}
+                </>
+              )}
+            </button>
+          )}
 
           {/* Footer */}
           <div className="member-footer">

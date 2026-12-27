@@ -20,16 +20,16 @@
 
 export const SITE_CONFIG = {
   // Сайтын нэр (Navbar болон Title дээр гарна)
-  siteName: "Rick and Morty",
+  siteName: "Unur Movie",
   
   // Сайтын тайлбар (Browser tab, SEO)
   siteDescription: "Монгол хэл дээрх орчин үеийн кино үзэх платформ",
   
   // Сайтын logo эсвэл emoji
-  siteLogo: "🎬", // Өөрчилж болно: "🎥", "📺", "🍿" гэх мэт
+  siteLogo: "🍿", // Өөрчилж болно: "🎥", "📺", "🍿" гэх мэт
   
   // Footer текст
-  footerText: "© 2025 Кино Сайт. Бүх эрх хуулиар хамгаалагдсан.",
+  footerText: "© 2026 Unur Movie. Бүх эрх хуулиар хамгаалагдсан.",
   
   // Admin анхдагч credentials (эхний удаа signup хийх)
   defaultAdmin: {
@@ -73,7 +73,8 @@ export const SUPABASE_CONFIG = {
 
 export const SOCIAL_LINKS = {
   // Facebook хуудасны link (Member хүсэлт илгээхэд ашиглагдана)
-  facebook: "https://www.facebook.com/Ba1jir",
+  // Хоосон бол Facebook товч харагдахгүй
+  facebook: "https://www.facebook.com/share/1CdK1eBBcE/?mibextid=wwXIfr",
   
   // Instagram (хэрэв байвал)
   instagram: "",
@@ -156,7 +157,7 @@ export const USER_ROLES = {
   admin: {
     name: "Админ",
     icon: "mdi:shield-crown",
-    color: "#ff4444", // Улаан
+    color: "#7dd3fc", // Тэнгэрийн цэнхэр
     badge: "👑",
     permissions: {
       viewFreeMovies: true,
@@ -219,28 +220,28 @@ export const MEMBER_CONFIG = {
   ],
   
   // Үнийн мэдээлэл
-  pricing: "5,000₮ - Насан турш",
+  pricing: "10,000₮",
   
   // Банкны мэдээлэл
   bankInfo: {
-    bank: "🏦 Банк: Худалдаа хөгжлийн банк",
-    account: "💳 Данс: 427002301",
-    iban: "🌐 IBAN: MN970004000427002301",
-    receiver: "👤 Хүлээн авагч: Улам Ундрах Балжирлхүндэв"
+    bank: "🏦 Банк: Хаан банк",
+    account: "💳 Данс: Удахгүй",
+    iban: "🌐 IBAN: Удахгүй",
+    receiver: "👤 Хүлээн авагч: Удахгүй"
   },
   
   // Member болох заавар (3 алхам)
   steps: [
-    "1️⃣ Дээрх дансруу 5,000₮ шилжүүлнэ үү",
-    "2️⃣ Шилжүүлэхдээ өөрийн бүртгүүлсэн имэйл хаягаа бичнэ үү",
-    "3️⃣ Автоматаар нээгдэнэ. Холбогдох шаардлагатай бол Facebook-р холбогдоорой"
+    "1️⃣ Member бүртгэл удахгүй нээгдэнэ",
+    "2️⃣ Төлбөрийн мэдээлэл энд гарна",
+    "3️⃣ Төлбөрийг админ шалгаад таны эрхийг нээнэ"
   ],
   
   // Member болох товчны текст
   buttonText: "Facebook-р холбогдох",
   
   // Member хүсэлт илгээх заавар
-  instructions: "Шилжүүлсний дараа өөрийн имэйл хаягаа бичээд автоматаар нээгдэнэ"
+  instructions: "Төлбөрийг админ шалгасны дараа эрх нээгдэнэ"
 };
 
 // ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
@@ -282,7 +283,7 @@ export const AUTH_CONFIG = {
 
 export const UI_CONFIG = {
   // Үндсэн өнгө (Simple, professional)
-  primaryColor: "#e50914",
+  primaryColor: "#0284c7",
   secondaryColor: "#ffffff",
   
   // Accent өнгө
@@ -300,7 +301,7 @@ export const UI_CONFIG = {
   borderColor: "rgba(255, 255, 255, 0.1)",
   
   // Logo - gradient биш, энгийн улаан
-  logoColor: "#e50914",
+  logoColor: "#38bdf8",
   
   // Animation хурд
   animationSpeed: "0.3s",
