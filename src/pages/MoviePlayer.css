@@ -140,3 +140,9 @@
     width: 100%;
   }
 }
+
+@media (max-width: 768px) {
+  .movie-player-container {
+    padding-top: 130px;
+  }
+}
